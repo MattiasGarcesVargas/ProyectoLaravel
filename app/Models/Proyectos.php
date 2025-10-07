@@ -6,8 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Proyectos extends Model
 {
-    protected $filable = [
+
+    protected $fillable = [
         'nombre',
-        'descripcion',
+        'descripcion'
     ];
 }
