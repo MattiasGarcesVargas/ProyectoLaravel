@@ -2,41 +2,47 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\DB;
 use App\Models\Proyectos;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class ProyectosController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Mostrar listado de proyectos.
      */
     public function index()
     {
         $proyectos = DB::table('proyectos')->get();
-        return view('projects/index', ['proyectos' => $proyectos]);
+        return view('projects.index', ['proyectos' => $proyectos]);
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Mostrar formulario de creación.
      */
     public function create()
     {
-        return view('projects/new');
+        return view('projects.new');
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Guardar un nuevo proyecto.
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'nombre' => 'required|max:255',
+            'descripcion' => 'required'
+        ]);
+
         Proyectos::create($request->all());
-        return redirect('projects/')
-            ->with('success', 'Proyecto creado exitosamente.');
-    }   
+
+        return redirect()->route('projects.index')
+            ->with('success', 'Proyecto creado correctamente.');
+    }
 
     /**
-     * Display the specified resource.
+     * Mostrar un proyecto específico.
      */
     public function show(Proyectos $proyectos)
     {
@@ -44,26 +50,42 @@ class ProyectosController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Mostrar formulario de edición.
      */
-    public function edit(Proyectos $proyectos)
+    public function edit($id)
     {
-        //
+        $proyecto = Proyectos::find($id);
+        return view('projects/update', compact('proyecto'));
     }
 
     /**
-     * Update the specified resource in storage.
+     * Actualizar un proyecto.
      */
-    public function update(Request $request, Proyectos $proyectos)
+    public function update(Request $request, $id)
     {
-        //
+        $request->validate([
+            'nombre' => 'required|max:255',
+            'descripcion' => 'required'
+        ]);
+
+        $proyecto = Proyectos::findOrFail($id);
+        $proyecto->update($request->all());
+
+        return redirect('projects/')
+            ->with('success', 'Proyecto actualizado satisfactoriamente.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Proyectos $proyectos)
+    public function destroy($id)
     {
-        //
+        $proyecto = Proyectos::findOrFail($id);
+        $proyecto->delete();
+        return redirect()->route('projects.index')
+            ->with('success', 'Proyecto eliminado exitosamente.');
+    }
+
+    public function showDelete($id)
+    {
+        $proyecto = Proyectos::findOrFail($id);
+        return view('projects.delete', compact('proyecto'));
     }
 }

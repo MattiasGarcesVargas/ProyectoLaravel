@@ -13,7 +13,7 @@
         1 of 3
       </div>
       <div class="col-6">
-        <h1>Hello, world!</h1>
+        <h1>Tabla Creada</h1>
       </div>
       <div class="col">
         3 of 3

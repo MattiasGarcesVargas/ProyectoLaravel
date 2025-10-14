@@ -10,21 +10,72 @@
     <div class="container text-center">
         <div class="row">
             <div class="col">
-            1 of 2
+            <div class="col">
+             <div class="container mt-5">
+                <h2>ACTUALIZAR DATOS</h2>
+                <h2>      </h2>
+                <form id="formEditProject" method="GET">
+                  <div class="mb-3">
+                    <label for="id" class="form-label">Ingrese la ID del Proyecto</label>
+                    <input type="number" class="form-control" id="id" name="id" placeholder="Ejemplo: #ID" required>
+                  </div>
+                 <button type="submit" class="btn btn-primary">Buscar para Actualizar</button>
+                </form>
+
+<script>
+  document.getElementById('formEditProject').addEventListener('submit', function (e) {
+    e.preventDefault(); // Evita el envío automático del formulario
+    const id = document.getElementById('id').value;
+    if (id) {
+        // Redirige dinámicamente a la ruta de edición con el ID interpolado
+        window.location.href = `/projects/${id}/edit`;
+    } else {
+        alert('Por favor, ingrese un ID válido.');
+      }
+    });
+</script>
+
             </div>
             <div class="col">
-            2 of 2
+             <div class="container mt-5">
+                <form id="formDeleteProject" method="GET">
+                    <div class="mb-3">
+                      <h1>      </h1>
+                      <h2>ELIMINAR DATOS</h2>
+                      <h2>      </h2>
+                        <label for="id_delete" class="form-label">Ingrese el ID del Proyecto</label>
+                        <input type="number" class="form-control" id="id_delete" name="id" placeholder="Ejemplo: #ID" required>
+                    </div>
+                    <button type="submit" class="btn btn-danger">Buscar para Eliminar</button>
+                </form>
+
+                <script>
+                    document.getElementById('formDeleteProject').addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        const id = document.getElementById('id_delete').value;
+                        if (id) {
+                            window.location.href = `/projects/${id}/delete`;
+                        }
+                    });
+                </script>
+
+              
             </div>
-        </div>
-        <div class="row">
-            <div class="col">
-            1 of 3
+            </div>
+            </div>
+
+
             </div>
             <div class="col">
-             <form action="{{route('projects.store')}}" method="post" >
+             </div>
+            <div class="col">
+              <h1>      </h1>
+              <h2>INGRESO DE DATOS</h2>
+              <h2>      </h2>
+             <form action = "{{route('projects.store')}}" method="post">
                 @csrf
                 @method('POST')
-                <input class="form-control" name="nombre" id="nombre" type="text" placeholder="Ingrese el texto del proyecto" aria-label="Titulo del proyecto">
+                <input class="form-control" name="nombre" id="nombre" type="text" placeholder="Ingrese el nombre del proyecto" aria-label="Nombre del proyecto">
                 <div class="mb-3">
                     <label for="exampleFormControlTextarea1" class="form-label">Descripcion del Proyecto</label>
                     <textarea class="form-control" id="descripcion" name="descripcion" rows="3"></textarea>
@@ -32,10 +83,9 @@
                 <button type="submit" class="btn btn-primary">Guardar</button>
              </form>
             </div>
-            <div class="col">
-            3 of 3
             </div>
         </div>
+    
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>
